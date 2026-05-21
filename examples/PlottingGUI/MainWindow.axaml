@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:scott="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+        x:Class="PlottingGUI.MainWindow"
+        Title="Silk.NET + ScottPlot GUI"
+        Width="900" Height="700">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+        <!-- Top: Control Panel with Widgets -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="Frequency:" VerticalAlignment="Center"/>
+            <Slider x:Name="FreqSlider"
+                    Minimum="0.1" Maximum="5.0" Value="1.0"
+                    Width="200" VerticalAlignment="Center"/>
+            <TextBlock x:Name="FreqLabel"
+                       Text="1.00" VerticalAlignment="Center" Width="40"/>
+
+            <TextBlock Text="Amplitude:" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <Slider x:Name="AmpSlider"
+                    Minimum="0.1" Maximum="2.0" Value="1.0"
+                    Width="150" VerticalAlignment="Center"/>
+            <TextBlock x:Name="AmpLabel"
+                       Text="1.00" VerticalAlignment="Center" Width="40"/>
+
+            <Button x:Name="UpdateBtn" Content="Update Plot" Padding="10,5"/>
+            <Button x:Name="NBodyBtn" Content="N-Body View" Padding="10,5"/>
+            <Button x:Name="HeatmapBtn" Content="Heatmap" Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Middle: Interactive Plot -->
+        <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1">
+            <scott:AvaPlot x:Name="AvaPlot1"/>
+        </Border>
+
+        <!-- Bottom: Status Bar -->
+        <TextBlock Grid.Row="2" x:Name="StatusLabel"
+                   Text="Ready - Adjust sliders and click Update"
+                   Margin="0,5,0,0" Foreground="Gray"/>
+    </Grid>
+</Window>

@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Output build artifacts to user's local directory, not in repo -->
+    <BaseOutputPath>$([System.IO.Path]::GetFullPath('$(HOME)/.local/dotnet-build/$(MSBuildProjectName)'))</BaseOutputPath>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetFullPath('$(HOME)/.local/dotnet-build/obj/$(MSBuildProjectName)'))</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
